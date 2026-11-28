@@ -3,7 +3,7 @@
  * This file is used to configure the app settings, branding, and store behavior.
  */
 export default defineAppConfig({
-  siteName: 'Reel Sales Letter',
+  siteName: 'myAnimeLust',
   shortDescription: 'Transformă vizitatorii în clienți cu ajutorul funnel-urilor interactive cu videoclipuri verticale, construite pentru conversii maxime.',
   description: `Reel Sales Letter (RSL) combină puterea video-urilor verticale engaging cu un sistem avansat de vânzări directe, livrat pe o arhitectură web ultra-rapidă. Crește rata de conversie prin experiențe video interactive direct pe byzbros.com.`,
   baseUrl: 'https://byzbros.com',

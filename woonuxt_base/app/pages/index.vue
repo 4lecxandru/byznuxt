@@ -24,14 +24,7 @@ useSeoMeta({
   <main>
     <HeroBanner />
 
-  <div class="container mx-auto px-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 items-center justify-items-center gap-8 my-16">
-  <NuxtImg src="/images/logoipsum-211.svg" alt="Brand 1" width="132" height="35" loading="lazy" class="max-h-9 w-auto opacity-75 hover:opacity-100 transition-opacity" />
-  <NuxtImg src="/images/logoipsum-221.svg" alt="Brand 2" width="119" height="30" loading="lazy" class="max-h-9 w-auto opacity-75 hover:opacity-100 transition-opacity" />
-  <NuxtImg src="/images/logoipsum-225.svg" alt="Brand 3" width="49" height="48" loading="lazy" class="max-h-9 w-auto opacity-75 hover:opacity-100 transition-opacity" />
-  <NuxtImg src="/images/logoipsum-280.svg" alt="Brand 4" width="78" height="30" loading="lazy" class="max-h-9 w-auto opacity-75 hover:opacity-100 transition-opacity" />
-  <NuxtImg src="/images/logoipsum-284.svg" alt="Brand 5" width="70" height="44" loading="lazy" class="max-h-9 w-auto opacity-75 hover:opacity-100 transition-opacity" />
-  <NuxtImg src="/images/logoipsum-215.svg" alt="Brand 6" width="132" height="40" loading="lazy" class="max-h-9 w-auto opacity-75 hover:opacity-100 transition-opacity" />
-</div>
+ 
 
     <section class="container my-16">
       <div class="flex items-end justify-between">

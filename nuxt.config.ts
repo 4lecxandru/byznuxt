@@ -2,6 +2,12 @@ export default defineNuxtConfig({
   // Extinde tema părinte WooNuxt
   extends: ['./woonuxt_base'],
   
+  // Dev Server host configuration (fixes CLI host syncing)
+  devServer: {
+    host: 'localhost',
+    port: 3000
+  },
+
   // Modulele folosite
   modules: [
     '@nuxt/image',
@@ -20,7 +26,9 @@ export default defineNuxtConfig({
       headers: true,
     },
 
-      allowedHosts: ['127.0.0.1', 'localhost'], // Must be explicit stringsq
+    // Move allowedHosts here if strictly configuring nuxt-security module:
+    allowedHosts: ['127.0.0.1', 'localhost'],
+
     headers: {
       xContentTypeOptions: 'nosniff',
       
@@ -43,13 +51,18 @@ export default defineNuxtConfig({
         // Permite cereri exclusiv către propriul API GraphQL
         'connect-src': [
           "'self'",
-          'https://api.byzbros.com'
+          'https://wordpress.byzbros.com'
         ],
+        // Permite atribute inline sigure necesare pentru fallback-uri (ex: onerror)
+        'script-src-attr': ["'unsafe-inline'"],
+        
         // Permite imagini de pe serverul tău WordPress + data URIs (placeholder-e)
         'img-src': [
           "'self'",
           'data:',
-          'https://api.byzbros.com'
+          'https://api.byzbros.com',
+          'https://cf.cjdropshipping.com', 
+          'https://oss-cf.cjdropshipping.com'
         ],
         'object-src': ["'none'"],
         'base-uri': ["'self'"],
@@ -64,8 +77,8 @@ export default defineNuxtConfig({
   app: {
     head: {
       link: [
-        { rel: 'preconnect', href: 'https://api.byzbros.com' },
-        { rel: 'dns-prefetch', href: 'https://api.byzbros.com' }
+        { rel: 'preconnect', href: 'https://wordpress.byzbros.com' },
+        { rel: 'dns-prefetch', href: 'https://wordpress.byzbros.com' }
       ]
     }
   },
@@ -98,7 +111,7 @@ export default defineNuxtConfig({
   apollo: {
     clients: {
       default: {
-        httpEndpoint: 'https://api.byzbros.com/graphql',
+        httpEndpoint: 'https://wordpress.byzbros.com/graphql',
         persisted: true,
         connectToDevTools: process.env.NODE_ENV !== 'production',
       },
@@ -113,10 +126,10 @@ export default defineNuxtConfig({
       '/product-category/**': { swr: 1800 },
       '/categories': { swr: 1800 },
       
-      // 🔴 REZOLVARE CACHE IMAGINI NU XT IMAGE / IPX
+      // 🔴 REZOLVARE CACHE IMAGINI NUXT IMAGE / IPX
       '/_ipx/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
       '/_nuxt/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
-      '/images/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
+      '/_images/**': { headers: { 'cache-control': 'public, max-age=31536000, immutable' } },
     },
     prerender: {
       concurrency: 10,

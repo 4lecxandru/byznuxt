@@ -322,18 +322,9 @@ const addToCartLoading = computed(() => (isOptimisticCartMode.value ? false : is
           <!-- Hook: After product price -->
           <HookOutlet name="product.summary.afterPrice" :ctx="{ product: displayProduct }" as="div" />
 
-          <div class="grid gap-2 my-8 text-sm empty:hidden">
-            <div v-if="!isExternalProduct" class="flex items-center gap-2">
-              <span class="text-gray-400">{{ $t('shop.availability') }}: </span>
-              <StockStatus :stock-status="stockStatus" />
-            </div>
-            <div v-if="storeSettings.showSKU && product?.sku" class="flex items-center gap-2">
-              <span class="text-gray-400">{{ $t('shop.sku') }}: </span>
-              <span class="">{{ product?.sku || 'N/A' }}</span>
-            </div>
-          </div>
+     
 
-          <div class="mb-8 font-light prose" v-html="product.shortDescription || product.description"></div>
+        
 
           <hr class="border-gray-300" />
 
@@ -366,6 +357,20 @@ const addToCartLoading = computed(() => (isOptimisticCartMode.value ? false : is
               {{ externalProduct?.buttonText || 'View product' }}
             </a>
           </form>
+
+           <div class="mb-8 font-light prose" v-html="product.shortDescription || product.description"></div> 
+           
+         <div class="grid gap-2 my-8 text-sm empty:hidden">
+            <div v-if="!isExternalProduct" class="flex items-center gap-2">
+              <span class="text-gray-400">{{ $t('shop.availability') }}: </span>
+              <StockStatus :stock-status="stockStatus" />
+            </div>
+            <div v-if="storeSettings.showSKU && product?.sku" class="flex items-center gap-2">
+              <span class="text-gray-400">{{ $t('shop.sku') }}: </span>
+              <span class="">{{ product?.sku || 'N/A' }}</span>
+            </div>
+          </div>
+
 
           <div v-if="storeSettings.showProductCategoriesOnSingleProduct && product.productCategories">
             <div class="grid gap-2 my-8 text-sm">
